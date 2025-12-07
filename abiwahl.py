@@ -1,11 +1,11 @@
 import streamlit as st
-import csv
+
 
 # Seitenkonfiguration
-st.set_page_config(page_title="Abitur-Wahl (Baden-Württemberg)", page_icon="🎓")
+st.set_page_config(page_title="Abitur-Wahl (BW)", page_icon="🎓")
 
 # Titel
-st.title("🎓 Abiturprüfungs-Wahl (Baden-Württemberg)")
+st.title("🎓 Abiturprüfungs-Wahl (BW)")
 st.markdown("---")
 
 # Wahlen aus CSV einlesen
