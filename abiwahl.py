@@ -2,10 +2,10 @@ import streamlit as st
 import csv
 
 # Seitenkonfiguration
-st.set_page_config(page_title="Abitur-Wahl", page_icon="🎓")
+st.set_page_config(page_title="Abitur-Wahl (Baden-Württemberg)", page_icon="🎓")
 
 # Titel
-st.title("🎓 Abiturprüfungs-Wahl")
+st.title("🎓 Abiturprüfungs-Wahl (Baden-Württemberg)")
 st.markdown("---")
 
 # Wahlen aus CSV einlesen
@@ -40,8 +40,7 @@ kategorie_namen = {
     'FS': 'Fremdsprache',
     'NW': 'Naturwissenschaft',
     'GE': 'Gesellschaftswissenschaft',
-    'KMS': 'Kunst/Musik/Sport',
-    '-': '(freie Wahl)'
+    'KMS': 'Kunst/Musik/Sport'
 }
 
 # Funktion: Mögliche zweite Leistungsfächer ermitteln
@@ -111,20 +110,31 @@ if s1_display != "---":
         if s3_display != "---":
             s3 = s3_display.split()[0]
             
-            # Ergebnisse anzeigen
-            st.markdown("---")
-            st.subheader("✅ Ihre Abiturprüfung:")
-            
+            # Mündliche Prüfungen ermitteln
             ergebnisse = get_muendliche_pruefungen(s1, s2, s3, wahlen)
             
             if ergebnisse:
-                st.success(f"**Schriftliche Prüfungen:** {s1}, {s2}, {s3}")
+                # Da es nur eine Möglichkeit gibt, nehmen wir die erste
+                ws, wm = ergebnisse[0]
                 
-                st.markdown("### Mögliche mündliche Prüfungen:")
-                for ws, wm in ergebnisse:
-                    ws_text = ', '.join([f"{w} ({kategorie_namen[w]})" for w in ws])
-                    wm_text = ', '.join([f"{w} ({kategorie_namen[w]})" for w in wm])
-                    st.write(f"**Schriftlich:** [{ws_text}] → **Mündlich:** [{wm_text}]")
+                st.markdown("---")
+                st.subheader("✅ Ihre Abiturprüfung:")
+                
+                # Anzeige in gleichem Format wie die Leistungsfächer
+                col1, col2 = st.columns(2)
+                
+                with col1:
+                    st.markdown("### 📝 Schriftliche Prüfungen:")
+                    for i, fach in enumerate(ws, 1):
+                        st.info(f"**{i}. Leistungsfach:** {fach} ({kategorie_namen[fach]})")
+                
+                with col2:
+                    st.markdown("### 🗣️ Mündliche Prüfungen:")
+                    for i, fach in enumerate(wm, 1):
+                        if fach == '-':
+                            st.success(f"**{i}. mündliches Fach:** {kategorie_namen[fach]}")
+                        else:
+                            st.success(f"**{i}. mündliches Fach:** {fach} ({kategorie_namen[fach]})")
             else:
                 st.error("Keine gültige Kombination gefunden!")
 
