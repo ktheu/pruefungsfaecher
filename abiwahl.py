@@ -40,7 +40,8 @@ kategorie_namen = {
     'FS': 'Fremdsprache',
     'NW': 'Naturwissenschaft',
     'GE': 'Gesellschaftswissenschaft',
-    'KMS': 'Kunst/Musik/Sport'
+    'KMS': 'Kunst/Musik/Sport',
+    '-': 'freie Wahl'
 }
 
 # Funktion: Mögliche zweite Leistungsfächer ermitteln
@@ -147,13 +148,12 @@ with st.sidebar:
     **FS** = Fremdsprache  
     **NW** = Naturwissenschaft  
     **GE** = Gesellschaftswissenschaft  
-    **KMS** = Kunst/Musik/Sport  
-    **-** = freie Wahl
-    
+    **KMS** = Kunst/Musik/Sport     
+                 
     ---
     
     ### Hinweise:
     - Wählen Sie nacheinander die drei schriftlichen Leistungsfächer
     - Die verfügbaren Optionen werden dynamisch angepasst
-    - Nach der dritten Auswahl werden die möglichen mündlichen Prüfungsfächer angezeigt
+    - Nach der dritten Auswahl werden die mündlichen Prüfungsfächer angezeigt
     """)
